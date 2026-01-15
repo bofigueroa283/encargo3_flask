@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 - Promedio y Asistencia</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+<div class="contenedor">
+    <h1>Ejercicio 1</h1>
+    <p>Ingresa tres notas (10 a 70) y la asistencia (0 a 100).</p>
+
+    {% if error %}
+        <div class="mensaje-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+        <label for="nota1">Nota 1:</label>
+        <input type="number" id="nota1" name="nota1" min="10" max="70" step="0.1"
+               value="{{ nota1 if nota1 is defined else '' }}" required>
+
+        <label for="nota2">Nota 2:</label>
+        <input type="number" id="nota2" name="nota2" min="10" max="70" step="0.1"
+               value="{{ nota2 if nota2 is defined else '' }}" required>
+
+        <label for="nota3">Nota 3:</label>
+        <input type="number" id="nota3" name="nota3" min="10" max="70" step="0.1"
+               value="{{ nota3 if nota3 is defined else '' }}" required>
+
+        <label for="asistencia">Asistencia (%):</label>
+        <input type="number" id="asistencia" name="asistencia" min="0" max="100" step="0.1"
+               value="{{ asistencia if asistencia is defined else '' }}" required>
+
+        <button type="submit" class="btn">Enviar</button>
+    </form>
+
+    <a class="link-volver" href="{{ url_for('index') }}">Volver al menú principal</a>
+</div>
+</body>
+</html>

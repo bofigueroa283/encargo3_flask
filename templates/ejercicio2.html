@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Nombres</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+<div class="contenedor">
+    <h1>Ejercicio 2</h1>
+    <p>Ingresa tres nombres diferentes.</p>
+
+    {% if error %}
+        <div class="mensaje-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post">
+        <label for="nombre1">Nombre 1:</label>
+        <input type="text" id="nombre1" name="nombre1"
+               value="{{ nombre1 if nombre1 is defined else '' }}" required>
+
+        <label for="nombre2">Nombre 2:</label>
+        <input type="text" id="nombre2" name="nombre2"
+               value="{{ nombre2 if nombre2 is defined else '' }}" required>
+
+        <label for="nombre3">Nombre 3:</label>
+        <input type="text" id="nombre3" name="nombre3"
+               value="{{ nombre3 if nombre3 is defined else '' }}" required>
+
+        <button type="submit" class="btn">Enviar</button>
+    </form>
+
+    <a class="link-volver" href="{{ url_for('index') }}">Volver al menú principal</a>
+</div>
+</body>
+</html>

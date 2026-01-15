@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado Ejercicio 2</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+<div class="contenedor">
+    <h1>Resultado Ejercicio 2</h1>
+
+    <p><strong>Nombre 1:</strong> {{ nombre1 }}</p>
+    <p><strong>Nombre 2:</strong> {{ nombre2 }}</p>
+    <p><strong>Nombre 3:</strong> {{ nombre3 }}</p>
+
+    <p><strong>Nombre con más caracteres:</strong> {{ nombre_mas_largo }}</p>
+    <p><strong>Cantidad de caracteres:</strong> {{ cantidad_caracteres }}</p>
+
+    <a class="btn" href="{{ url_for('ejercicio2') }}">Volver al formulario</a>
+    <a class="link-volver" href="{{ url_for('index') }}">Volver al menú principal</a>
+</div>
+</body>
+</html>
